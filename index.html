@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Portfolio Website</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* Navbar */
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+      background:#111827;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    nav h1{
+      color:#38bdf8;
+      font-size:32px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    /* Hero Section */
+
+    .hero{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      background:linear-gradient(to right,#0f172a,#1e293b);
+    }
+
+    .hero-content h2{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    .hero-content span{
+      color:#38bdf8;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      margin-bottom:30px;
+      color:#cbd5e1;
+    }
+
+    .btn{
+      padding:14px 35px;
+      border:none;
+      background:#38bdf8;
+      color:white;
+      font-size:18px;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+      background:#0284c7;
+    }
+
+    /* About */
+
+    .about{
+      padding:80px 10%;
+      text-align:center;
+    }
+
+    .about h2{
+      font-size:40px;
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    .about p{
+      max-width:800px;
+      margin:auto;
+      line-height:1.8;
+      color:#cbd5e1;
+      font-size:18px;
+    }
+
+    /* Skills */
+
+    .skills{
+      padding:80px 10%;
+      background:#111827;
+    }
+
+    .skills h2{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:40px;
+      color:#38bdf8;
+    }
+
+    .skill-box{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      background:#334155;
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      color:#38bdf8;
+    }
+
+    /* Projects */
+
+    .projects{
+      padding:80px 10%;
+    }
+
+    .projects h2{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:40px;
+      color:#38bdf8;
+    }
+
+    .project-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .project{
+      background:#1e293b;
+      border-radius:15px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .project:hover{
+      transform:scale(1.05);
+    }
+
+    .project img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .project-content{
+      padding:20px;
+    }
+
+    /* Contact */
+
+    .contact{
+      padding:80px 10%;
+      background:#111827;
+      text-align:center;
+    }
+
+    .contact h2{
+      font-size:40px;
+      margin-bottom:30px;
+      color:#38bdf8;
+    }
+
+    form{
+      max-width:600px;
+      margin:auto;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:none;
+      border-radius:10px;
+      background:#1e293b;
+      color:white;
+    }
+
+    textarea{
+      resize:none;
+      height:150px;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      background:#020617;
+      color:#94a3b8;
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .hero-content h2{
+        font-size:40px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav>
+    <h1>Portfolio</h1>
+
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h2>Hello, I'm <span>Mansi</span></h2>
+
+      <p>
+        Frontend Developer | Web Designer | Creative Thinker
+      </p>
+
+      <button class="btn" onclick="showMessage()">
+        Hire Me
+      </button>
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section class="about" id="about">
+
+    <h2>About Me</h2>
+
+    <p>
+      I am a passionate web developer who loves creating beautiful
+      and responsive websites using HTML, CSS, and JavaScript.
+      I enjoy building modern UI designs and interactive projects.
+    </p>
+
+  </section>
+
+  <!-- Skills -->
+
+  <section class="skills" id="skills">
+
+    <h2>My Skills</h2>
+
+    <div class="skill-box">
+
+      <div class="card">
+        <h3>HTML5</h3>
+        <p>Modern semantic web structure.</p>
+      </div>
+
+      <div class="card">
+        <h3>CSS3</h3>
+        <p>Responsive and beautiful designs.</p>
+      </div>
+
+      <div class="card">
+        <h3>JavaScript</h3>
+        <p>Interactive web applications.</p>
+      </div>
+
+      <div class="card">
+        <h3>Bootstrap</h3>
+        <p>Fast responsive development.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Projects -->
+
+  <section class="projects" id="projects">
+
+    <h2>Projects</h2>
+
+    <div class="project-container">
+
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="">
+
+        <div class="project-content">
+          <h3>Portfolio Website</h3>
+          <p>Modern responsive personal portfolio.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4" alt="">
+
+        <div class="project-content">
+          <h3>E-Commerce Website</h3>
+          <p>Online shopping UI design project.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="">
+
+        <div class="project-content">
+          <h3>Dashboard UI</h3>
+          <p>Admin dashboard with analytics.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section class="contact" id="contact">
+
+    <h2>Contact Me</h2>
+
+    <form>
+
+      <input type="text" placeholder="Your Name" required>
+
+      <input type="email" placeholder="Your Email" required>
+
+      <textarea placeholder="Your Message"></textarea>
+
+      <button class="btn">Send Message</button>
+
+    </form>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+    © 2026 Modern Portfolio Website | Designed By Aniket
+  </footer>
+
+  <!-- JavaScript -->
+
+  <script>
+
+    function showMessage(){
+
+      alert("Thank You For Visiting My Portfolio!");
+
+    }
+
+  </script>
+
+</body>
+</html>
